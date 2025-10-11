@@ -63,5 +63,5 @@ app.post('/press', (req, res) => {
 });
 
 app.listen(HTTP_PORT, () => {
-  console.log(`Open this on your phone: http://192.168.0.39:${HTTP_PORT}`);
+  console.log(`Open this on your phone: http://192.168.0.40:${HTTP_PORT}`);
 });
