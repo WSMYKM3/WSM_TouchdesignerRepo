@@ -142,6 +142,6 @@ app.get('/manifest.json', (req, res) => {
 });
 
 app.listen(HTTP_PORT, () => {
-  console.log(`Open on your phone:  http://<YOUR_PC_IP>:${HTTP_PORT}`);
+  console.log(`Open on your phone:  http://http://192.168.0.39:${HTTP_PORT}`);
   console.log(`Default address:     ${DEFAULT_OSC_ADDRESS}  (override with ?addr=/yourPath&label=YourText)`);
 });
