@@ -3,7 +3,7 @@
 //   npm init -y
 //   npm install express node-osc
 // Run:
-//   node server.js
+//   node server2.js
 // Open on your phone (same Wi-Fi): http://<YOUR_PC_IP>:3000
 // Optional query params: /?addr=/light1&label=Light
 
@@ -277,6 +277,6 @@ app.get('/manifest.json', (req, res) => {
 });
 
 app.listen(HTTP_PORT, () => {
-  console.log(`Open on your phone:  http://http://192.168.0.39:${HTTP_PORT}`);
+  console.log(`Open on your phone:  http://192.168.0.40:${HTTP_PORT}`);
   console.log(`Default address:     ${DEFAULT_OSC_ADDRESS}  (override with ?addr=/yourPath&label=YourText)`);
 });
