@@ -135,7 +135,7 @@ app.get('/', (req, res) => {
 
       <script>
         const addr = ${JSON.stringify(addr)};
-        document.getElementById('addr').textContent = addr;
+        // document.getElementById('addr').textContent = addr; // Commented out since addr div is hidden
 
         const startBtn = document.getElementById('startBtn');
         const endBtn = document.getElementById('endBtn');
