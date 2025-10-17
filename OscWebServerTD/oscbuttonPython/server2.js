@@ -31,7 +31,7 @@ app.use(express.static('.'));
 // Minimal home page with one big button + wake lock (no manual fullscreen toggle)
 app.get('/', (req, res) => {
   const addr = (req.query.addr || DEFAULT_OSC_ADDRESS).trim();
-  const label = (req.query.label || 'Start').toString().slice(0, 40);
+  const label = (req.query.label || 'START THE TALK').toString().slice(0, 40);
 
   res.send(`
     <!doctype html>
@@ -43,17 +43,23 @@ app.get('/', (req, res) => {
       <link rel="manifest" href="/manifest.json">
       <title>TouchDesigner OSC Button</title>
       <style>
+        @font-face {
+          font-family: 'KoHoExtraLight';
+          src: url('KoHo-ExtraLight.ttf') format('truetype');
+          font-weight: 200;
+          font-style: normal;
+          font-display: swap;
+        }
         html, body { height: 100%; }
         body {
           font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
           display:flex; min-height:100vh; margin:0; 
-          background: url('${bg_pic}') center center / cover no-repeat, #111; 
+          background: #B06A95; /* reference.jpg background color */
           color:#fff;
         }
         main { 
-          margin:auto; text-align:center; padding: 24px; 
-          background: rgba(0,0,0,0.3); border-radius: 16px;
-          backdrop-filter: blur(10px);
+          margin:auto; text-align:center; padding: 0; 
+          /* removed translucent panel under buttons */
           /* BUTTON CONTAINER POSITION: You can customize button container position here */
           /* margin: auto; (centered) */
           /* margin: 20px auto; (centered with top margin) */
@@ -61,7 +67,8 @@ app.get('/', (req, res) => {
           /* position: absolute; top: 20px; left: 20px; (top-left corner) */
           /* position: absolute; bottom: 20px; right: 20px; (bottom-right corner) */
         }
-        h1 { font-weight:600; margin-bottom: 16px; font-size: 22px; }
+        h1 { font-weight:300; margin: 24px 0 80px; font-size: 40px; letter-spacing: 1px; }
+        .brand-bold { font-weight:700; }
         
         /* BUTTON LAYOUT OPTIONS - Uncomment one of these to change button arrangement */
         /* 
@@ -81,43 +88,18 @@ app.get('/', (req, res) => {
         }
         */
         button {
-          font-size: 30px; padding: 22px 34px; border-radius: 14px;
-          border: none; cursor: pointer; touch-action: manipulation;
-          margin: 8px;
-          /* BUTTON POSITION: You can change button layout here */
-          /* Options: flex-direction: row (side by side) or column (stacked) */
-          /* You can also add specific positioning with position: absolute and top/left values */
+          font-family: 'KoHoExtraLight', system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+          font-size: 48px; padding: 28px 40px; border-radius: 40px;
+          border: 2px solid rgba(255,255,255,0.9); cursor: pointer; touch-action: manipulation;
+          margin: 24px auto; background: transparent; color: #fff; letter-spacing: 2px;
+          font-weight: 200;
         }
         /* START BUTTON STYLING - Customize color and transparency here */
-        #startBtn { 
-          background:#22c55e; 
-          color:#062; 
-          /* TRANSPARENCY: Change opacity (0.0 to 1.0) or use rgba() for background */
-          /* opacity: 0.8; */
-          /* background: rgba(34, 197, 94, 0.8); */
-        }
-        #startBtn:disabled { 
-          background:#666; 
-          color:#999; 
-          cursor: not-allowed; 
-          /* TRANSPARENCY: Adjust disabled state transparency */
-          /* opacity: 0.5; */
-        }
+        #startBtn { }
+        #startBtn:disabled { opacity: 0.5; cursor: not-allowed; }
         /* END BUTTON STYLING - Customize color and transparency here */
-        #endBtn { 
-          background:#ef4444; 
-          color:#fff; 
-          /* TRANSPARENCY: Change opacity (0.0 to 1.0) or use rgba() for background */
-          /* opacity: 0.8; */
-          /* background: rgba(239, 68, 68, 0.8); */
-        }
-        #endBtn:disabled { 
-          background:#666; 
-          color:#999; 
-          cursor: not-allowed; 
-          /* TRANSPARENCY: Adjust disabled state transparency */
-          /* opacity: 0.5; */
-        }
+        #endBtn { }
+        #endBtn:disabled { opacity: 0.5; cursor: not-allowed; }
         #msg { min-height: 1.5em; margin-top: 12px; opacity: .9; }
         
         .addr { font-size: 13px; opacity: .8; margin-top: 6px; }
@@ -125,9 +107,9 @@ app.get('/', (req, res) => {
     </head>
     <body>
       <main>
-        <h1>Tap to start/finish talking</h1>
+        <h1><span>I&amp;AI:</span><span class="brand-bold">Mirror</span></h1>
         <button id="startBtn">${label}</button>
-        <button id="endBtn">End</button>
+        <button id="endBtn">END THE TALK</button>
         <div id="msg"></div>
         <!--<div class="addr">OSC address: <code id="addr"></code></div>-->
         
@@ -194,7 +176,7 @@ app.get('/', (req, res) => {
               // Keep start button disabled during the 8-second cooldown
               startBtn.disabled = true;
               endBtn.disabled = true;
-              endBtn.style.background = '#666';
+              endBtn.style.opacity = '0.5';
               msg.textContent = 'Recording ended - 8s cooldown';
               
               // Re-enable both buttons after 8 seconds
@@ -202,7 +184,7 @@ app.get('/', (req, res) => {
                 isRecording = false;
                 startBtn.disabled = false;
                 endBtn.disabled = false;
-                endBtn.style.background = '#ef4444';
+                endBtn.style.opacity = '1';
                 msg.textContent = '';
               }, 8000);
             } else {
